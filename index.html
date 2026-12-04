@@ -75,6 +75,9 @@
   .adm .msg{font-size:13px;min-height:18px}
   .hide-btn{position:absolute;top:6px;left:6px;width:auto;font-size:11px;padding:3px 8px;border-radius:4px;background:rgba(10,14,22,.8);color:var(--white);border:1px solid var(--silver);z-index:2}
   .note{position:relative}
+  .mine-hint{display:none;margin-top:-12px;font-size:13px}
+  .del-btn{position:absolute;right:6px;bottom:6px;width:auto;font-size:11px;padding:3px 8px;border-radius:4px;background:rgba(10,14,22,.8);color:var(--white);border:1px solid var(--silver);z-index:2}
+  .del-btn.sure{background:#7a1f24;border-color:#e2a0a4}
   .note .hide-btn{position:static;margin-top:8px}
   .item{cursor:pointer}
   .item.noimg .pic{display:flex;align-items:center;justify-content:center}
@@ -111,7 +114,7 @@
 
   <div class="steps">
     <div class="step"><div class="num">1</div><p><b>Scrivi il tuo nome, se vuoi</b>così so chi ha scattato cosa</p></div>
-    <div class="step"><div class="num">2</div><p><b>Scegli foto o brevi video</b>anche più di uno alla volta</p></div>
+    <div class="step"><div class="num">2</div><p><b>Scegli le tue foto</b>anche più di una alla volta</p></div>
     <div class="step"><div class="num">3</div><p><b>Lascia una dedica, se vuoi</b>la leggerò con piacere</p></div>
   </div>
 
@@ -123,9 +126,9 @@
     <textarea id="dedica" placeholder="Congratulazioni, dottore!"></textarea>
 
     <label class="pick" for="file">
-      <span>Tocca per scegliere foto o video</span>
-      <small>Video fino a circa 30 secondi</small>
-      <input type="file" id="file" accept="image/*,video/*" multiple>
+      <span>Tocca per scegliere le foto</span>
+      <small>Puoi selezionarne più di una</small>
+      <input type="file" id="file" accept="image/*" multiple>
     </label>
     <div class="chosen" id="chosen"></div>
     <div class="err" id="err"></div>
@@ -138,6 +141,7 @@
   <svg class="sprig sp" viewBox="0 0 140 34" aria-hidden="true"><path d="M70.0,24.0 L61.0,23.1 L52.2,20.5 L43.8,16.1 L35.9,10.2 L28.8,2.8 L22.5,-6.0" fill="none" stroke="currentColor" stroke-width="1"/><ellipse rx="5.7" ry="2.2" transform="translate(61.0,23.1) rotate(-214.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.7" ry="2.2" transform="translate(61.0,23.1) rotate(-134.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(52.2,20.5) rotate(-203.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(52.2,20.5) rotate(-123.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(43.8,16.1) rotate(-192.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(43.8,16.1) rotate(-112.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(35.9,10.2) rotate(-182.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(35.9,10.2) rotate(-102.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(28.8,2.8) rotate(-173.9) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(28.8,2.8) rotate(-93.9) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(22.5,-6.0) rotate(-165.6) translate(4.2,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(22.5,-6.0) rotate(-85.6) translate(4.2,0)" fill="currentColor"/><path d="M70.0,24.0 L79.0,23.1 L87.8,20.5 L96.2,16.1 L104.1,10.2 L111.2,2.8 L117.5,-6.0" fill="none" stroke="currentColor" stroke-width="1"/><ellipse rx="5.7" ry="2.2" transform="translate(79.0,23.1) rotate(-45.6) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.7" ry="2.2" transform="translate(79.0,23.1) rotate(34.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(87.8,20.5) rotate(-56.7) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(87.8,20.5) rotate(23.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(96.2,16.1) rotate(-67.3) translate(5.1,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(96.2,16.1) rotate(12.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(104.1,10.2) rotate(-77.1) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(104.1,10.2) rotate(2.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(111.2,2.8) rotate(-86.1) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(111.2,2.8) rotate(-6.1) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(117.5,-6.0) rotate(-94.4) translate(4.2,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(117.5,-6.0) rotate(-14.4) translate(4.2,0)" fill="currentColor"/><circle cx="70" cy="24" r="2.2" fill="currentColor"/></svg>
   <h2 style="margin-top:14px">Le foto di oggi</h2>
   <p class="sub" id="count">Gli scatti di tutti, in tempo reale</p>
+  <p class="sub mine-hint" id="mineHint">Hai sbagliato foto? Tocca «Elimina» sulle tue polaroid.</p>
   <div class="grid" id="grid">
 
   </div>
@@ -169,7 +173,12 @@
   /* ============================================================================================ */
 
   const DEMO = !API_URL;
-  const MAX_MB = 200;
+  const MAX_MB = 40;
+  let token;
+  try {
+    token = localStorage.getItem('laurea-token');
+    if (!token) { token = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); localStorage.setItem('laurea-token', token); }
+  } catch (e) { token = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
   const $ = id => document.getElementById(id);
   const file = $('file'), nome = $('nome');
   let adminCode = null;
@@ -222,6 +231,28 @@
     return box;
   }
 
+  function deleteButton(it) {
+    const b = el('button', 'del-btn', 'Elimina');
+    b.type = 'button';
+    let armed = false, timer;
+    b.addEventListener('click', async ev => {
+      ev.stopPropagation();
+      if (!armed) {
+        armed = true; b.classList.add('sure'); b.textContent = 'Sicuro?';
+        timer = setTimeout(() => { armed = false; b.classList.remove('sure'); b.textContent = 'Elimina'; }, 4000);
+        return;
+      }
+      clearTimeout(timer);
+      b.disabled = true; b.textContent = 'Elimino…';
+      try {
+        if (DEMO) demoData.items = demoData.items.filter(x => x !== it);
+        else await api({ action: 'delete', id: it.id, token });
+        await load();
+      } catch (e) { b.disabled = false; b.classList.remove('sure'); armed = false; b.textContent = 'Riprova'; }
+    });
+    return b;
+  }
+
   function render(data) {
     const grid = $('grid');
     grid.textContent = '';
@@ -246,10 +277,12 @@
       if (it.type === 'video') pic.appendChild(el('span', 'play', 'Video'));
       box.lastChild.textContent = it.who || '10 · 12 · 2026';
       if (adminCode) box.appendChild(hideButton('foto', it));
+      if (it.mine) pic.appendChild(deleteButton(it));
       box.addEventListener('click', () => openViewer(it));
       grid.appendChild(box);
     });
 
+    $('mineHint').style.display = items.some(i => i.mine) ? 'block' : 'none';
     const notes = $('notes');
     notes.textContent = '';
     data.notes.forEach(n => {
@@ -266,7 +299,7 @@
     if (DEMO) return render(demoData);
     if (loading) return;
     loading = true;
-    try { render(await api({ action: 'list', code: adminCode || '' })); }
+    try { render(await api({ action: 'list', code: adminCode || '', token })); }
     catch (e) { }
     finally { loading = false; }
   }
@@ -304,12 +337,12 @@
   async function uploadOne(f, who, onProgress) {
     if (DEMO) {
       for (let p = 0; p <= f.size; p += Math.max(f.size / 8, 1)) { onProgress(p); await new Promise(r => setTimeout(r, 90)); }
-      demoData.items.unshift({ id: 'demo' + Math.random(), local: URL.createObjectURL(f), type: f.type.startsWith('video') ? 'video' : 'foto', who, hidden: false });
+      demoData.items.unshift({ id: 'demo' + Math.random(), local: URL.createObjectURL(f), type: 'foto', who, hidden: false, mine: true });
       return;
     }
     const s = await api({ action: 'start', filename: f.name, mimeType: f.type, size: f.size, who, origin: location.origin });
     const fileId = await putFile(s.uploadUrl, f, onProgress);
-    await api({ action: 'done', fileId, who });
+    await api({ action: 'done', fileId, who, token });
   }
 
   $('f').addEventListener('submit', async e => {
@@ -317,9 +350,9 @@
     const who = nome.value.trim();
     const ded = $('dedica').value.trim();
     const files = [...file.files];
-    if (!files.length && !ded) { $('err').textContent = 'Scegli almeno una foto o un video, oppure scrivi una dedica.'; return; }
-    if (files.some(f => !/^(image|video)\//.test(f.type))) { $('err').textContent = 'Si possono caricare solo foto e video.'; return; }
-    if (files.some(f => f.size > MAX_MB * 1024 * 1024)) { $('err').textContent = 'Un video è troppo lungo. Prova con uno più breve.'; return; }
+    if (!files.length && !ded) { $('err').textContent = 'Scegli almeno una foto, oppure scrivi una dedica.'; return; }
+    if (files.some(f => !/^image\//.test(f.type))) { $('err').textContent = 'Si possono caricare solo foto.'; return; }
+    if (files.some(f => f.size > MAX_MB * 1024 * 1024)) { $('err').textContent = 'Una foto è troppo grande per essere caricata.'; return; }
 
     const btn = $('btn'), bar = $('bar'), fill = bar.firstElementChild;
     btn.disabled = true; btn.textContent = 'Caricamento…';
@@ -351,7 +384,7 @@
         ? (failed === 1 ? '1 file non è stato caricato.' : failed + ' file non sono stati caricati.') + ' Controlla la connessione e riprova.'
         : 'La dedica non è stata salvata. Riprova.';
     } else {
-      $('ok').textContent = 'Fatto, grazie! Li trovi qui sotto.';
+      $('ok').textContent = 'Fatto, grazie! Le trovi qui sotto.';
       file.value = ''; $('dedica').value = ''; $('chosen').textContent = '';
     }
     load();
