@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La laurea di Domenico · Foto della giornata</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<style>
+  :root{
+    --navy:#121a29; --navy-2:#1b2537; --navy-3:#253149;
+    --white:#f5f3ee; --muted:#a9b0bf; --line:rgba(245,243,238,.14);
+    --silver:#c9ced8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--navy);color:var(--white);font-family:"Inter",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:0 22px}
+  .draft{background:#3a2f12;color:#f3dc9a;font-size:13px;text-align:center;padding:8px 12px}
+  header{text-align:center;padding:44px 0 30px;border-bottom:1px solid var(--line)}
+  .uni{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .course{font-size:14px;color:var(--silver);margin-top:6px}
+  .rule{width:48px;height:1px;background:var(--silver);margin:28px auto}
+  .cap{width:46px;height:32px;color:var(--silver);display:block;margin:0 auto 18px}
+  .title{position:relative;margin:8px auto 0;max-width:380px}
+  .wreath{display:block;width:100%;height:auto;color:var(--silver);opacity:.45}
+  .title-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 64px 14px}
+  .sprig{display:block;width:130px;height:32px;margin:0 auto;color:var(--silver);opacity:.7}
+  .sprig.sp{margin:46px auto 0}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:31px;line-height:1.15;letter-spacing:.01em}
+  h1 .dott{font-style:italic;color:var(--silver)}
+  .date{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;margin-top:14px;color:var(--silver)}
+  .intro{text-align:center;padding:32px 0 8px;color:var(--muted);font-size:15px}
+  .intro strong{color:var(--white);font-weight:500}
+  .steps{display:grid;gap:10px;margin:24px 0 32px}
+  .step{display:flex;gap:14px;align-items:flex-start;background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .num{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--silver);display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:17px}
+  .step p{font-size:14px;color:var(--muted)} .step b{color:var(--white);font-weight:500;display:block;font-size:15px}
+  form{background:var(--navy-2);border:1px solid var(--line);border-radius:16px;padding:22px}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+  input[type=text],textarea{width:100%;background:var(--navy);border:1px solid var(--line);border-radius:10px;color:var(--white);font:inherit;font-size:16px;padding:11px 13px;margin-bottom:16px}
+  textarea{resize:vertical;min-height:72px}
+  input:focus,textarea:focus{outline:none;border-color:var(--silver)}
+  .pick{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px dashed var(--silver);border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;margin-bottom:8px}
+  .pick span{font-size:15px} .pick small{color:var(--muted);font-size:12px}
+  .pick input{display:none}
+  .chosen{font-size:13px;color:var(--silver);min-height:20px;margin-bottom:14px}
+  .err{color:#f0a3a3;font-size:13px;min-height:18px;margin-bottom:8px}
+  button{width:100%;background:var(--white);color:var(--navy);border:0;border-radius:10px;font:inherit;font-weight:500;font-size:16px;padding:14px;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .bar{height:4px;background:var(--navy);border-radius:4px;overflow:hidden;margin-top:14px;display:none}
+  .bar i{display:block;height:100%;width:0;background:var(--silver);transition:width .2s}
+  .ok{font-size:14px;color:#b8dcc0;text-align:center;margin-top:12px;min-height:20px}
+  h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;text-align:center;margin:52px 0 6px}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px;padding:6px 4px}
+  .item{position:relative;background:#fbfaf6;padding:8px 8px 0;border-radius:2px;box-shadow:0 6px 16px rgba(0,0,0,.35);transform:rotate(var(--rot,0deg));transition:transform .2s}
+  .item:active{transform:rotate(0) scale(1.02)}
+  .item .pic{position:relative;aspect-ratio:1;background:#d9d6ce;overflow:hidden}
+  .item .pcap{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-size:21px;color:#2a2f3a;text-align:center;height:44px;line-height:44px;display:block;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item img{width:100%;height:100%;object-fit:cover;display:block}
+  .item .play{position:absolute;top:6px;right:6px;font-size:10px;color:#fff;background:rgba(10,14,22,.7);padding:2px 6px;border-radius:4px}
+  .item.ph{opacity:.12;box-shadow:none}
+  .notes{margin-top:28px}
+  .note{border-top:1px solid var(--line);padding:14px 0}
+  .note q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;quotes:"“" "”"}
+  .note span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  footer{text-align:center;padding:56px 0 64px;color:var(--muted);font-size:14px}
+  footer em{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--white);display:block;margin-bottom:6px}
+  .adm-link{display:inline-block;margin-top:28px;font-size:12px;color:var(--muted);background:none;border:0;width:auto;padding:4px;text-decoration:underline;cursor:pointer}
+  .adm{max-width:280px;margin:12px auto 0;display:none}
+  .adm input{margin-bottom:8px;text-align:center}
+  .adm .msg{font-size:13px;min-height:18px}
+  .hide-btn{position:absolute;top:6px;left:6px;width:auto;font-size:11px;padding:3px 8px;border-radius:4px;background:rgba(10,14,22,.8);color:var(--white);border:1px solid var(--silver);z-index:2}
+  .note{position:relative}
+  .note .hide-btn{position:static;margin-top:8px}
+  .item{cursor:pointer}
+  .item.noimg .pic{display:flex;align-items:center;justify-content:center}
+  .item .wait{font-size:11px;color:#5b6070;text-align:center;padding:0 6px}
+  .viewer{position:fixed;inset:0;background:rgba(8,11,18,.96);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:16px}
+  .viewer.open{display:flex}
+  .viewer img,.viewer video{max-width:100%;max-height:78vh;border-radius:6px}
+  .viewer iframe{width:100%;max-width:720px;aspect-ratio:9/16;max-height:78vh;border:0;border-radius:6px;background:#000}
+  .viewer .vwho{color:var(--muted);font-size:14px;margin-top:10px;min-height:20px}
+  .viewer .close{position:absolute;top:12px;right:12px;width:auto;padding:8px 14px;font-size:14px;background:var(--white);color:var(--navy)}
+  .item.hidden-photo{opacity:.25}
+</style>
+</head>
+<body>
+<div class="draft" id="draft">Modalità prova: il caricamento è simulato e le foto non lasciano il telefono</div>
+
+<header>
+  <div class="wrap">
+<svg class="cap" viewBox="0 0 64 44" aria-hidden="true"><path d="M32 4 L60 15 L32 26 L4 15 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 20.5 V31 c0 4 7 7 16 7 s16-3 16-7 V20.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M52 18 V30" stroke="currentColor" stroke-width="1.2"/><path d="M52 30 l-2.5 7 h5 z" fill="currentColor"/></svg>
+    <div class="uni">Università degli Studi Roma Tre</div>
+    <div class="course">Laurea Magistrale in Economia e Management</div>
+    <div class="title">
+      <svg class="wreath" viewBox="0 0 320 200" aria-hidden="true"><path d="M123.8,183.1 L99.3,177.5 L76.9,169.2 L57.4,158.5 L41.5,145.8 L29.7,131.5 L22.5,116.1 L20.0,100.2 L22.4,84.2 L29.6,68.8 L41.3,54.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><ellipse rx="9.7" ry="3.7" transform="translate(99.3,177.5) rotate(-207.2) translate(9.7,0)" fill="currentColor"/><ellipse rx="9.7" ry="3.7" transform="translate(99.3,177.5) rotate(-127.2) translate(9.7,0)" fill="currentColor"/><ellipse rx="9.3" ry="3.5" transform="translate(76.9,169.2) rotate(-199.7) translate(9.3,0)" fill="currentColor"/><ellipse rx="9.3" ry="3.5" transform="translate(76.9,169.2) rotate(-119.7) translate(9.3,0)" fill="currentColor"/><ellipse rx="8.9" ry="3.4" transform="translate(57.4,158.5) rotate(-191.3) translate(8.9,0)" fill="currentColor"/><ellipse rx="8.9" ry="3.4" transform="translate(57.4,158.5) rotate(-111.3) translate(8.9,0)" fill="currentColor"/><ellipse rx="8.6" ry="3.3" transform="translate(41.5,145.8) rotate(-181.4) translate(8.6,0)" fill="currentColor"/><ellipse rx="8.6" ry="3.3" transform="translate(41.5,145.8) rotate(-101.4) translate(8.6,0)" fill="currentColor"/><ellipse rx="8.2" ry="3.1" transform="translate(29.7,131.5) rotate(-169.5) translate(8.2,0)" fill="currentColor"/><ellipse rx="8.2" ry="3.1" transform="translate(29.7,131.5) rotate(-89.5) translate(8.2,0)" fill="currentColor"/><ellipse rx="7.9" ry="3.0" transform="translate(22.5,116.1) rotate(-155.2) translate(7.9,0)" fill="currentColor"/><ellipse rx="7.9" ry="3.0" transform="translate(22.5,116.1) rotate(-75.2) translate(7.9,0)" fill="currentColor"/><ellipse rx="7.5" ry="2.9" transform="translate(20.0,100.2) rotate(-138.8) translate(7.5,0)" fill="currentColor"/><ellipse rx="7.5" ry="2.9" transform="translate(20.0,100.2) rotate(-58.8) translate(7.5,0)" fill="currentColor"/><ellipse rx="7.2" ry="2.7" transform="translate(22.4,84.2) rotate(-121.5) translate(7.2,0)" fill="currentColor"/><ellipse rx="7.2" ry="2.7" transform="translate(22.4,84.2) rotate(-41.5) translate(7.2,0)" fill="currentColor"/><ellipse rx="6.9" ry="2.6" transform="translate(29.6,68.8) rotate(-105.0) translate(6.9,0)" fill="currentColor"/><ellipse rx="6.9" ry="2.6" transform="translate(29.6,68.8) rotate(-25.0) translate(6.9,0)" fill="currentColor"/><ellipse rx="6.5" ry="2.5" transform="translate(41.3,54.4) rotate(-90.8) translate(6.5,0)" fill="currentColor"/><ellipse rx="6.5" ry="2.5" transform="translate(41.3,54.4) rotate(-10.8) translate(6.5,0)" fill="currentColor"/><path d="M196.2,183.1 L220.7,177.5 L243.1,169.2 L262.6,158.5 L278.5,145.8 L290.3,131.5 L297.5,116.1 L300.0,100.2 L297.6,84.2 L290.4,68.8 L278.7,54.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><ellipse rx="9.7" ry="3.7" transform="translate(220.7,177.5) rotate(-52.8) translate(9.7,0)" fill="currentColor"/><ellipse rx="9.7" ry="3.7" transform="translate(220.7,177.5) rotate(27.2) translate(9.7,0)" fill="currentColor"/><ellipse rx="9.3" ry="3.5" transform="translate(243.1,169.2) rotate(-60.3) translate(9.3,0)" fill="currentColor"/><ellipse rx="9.3" ry="3.5" transform="translate(243.1,169.2) rotate(19.7) translate(9.3,0)" fill="currentColor"/><ellipse rx="8.9" ry="3.4" transform="translate(262.6,158.5) rotate(-68.7) translate(8.9,0)" fill="currentColor"/><ellipse rx="8.9" ry="3.4" transform="translate(262.6,158.5) rotate(11.3) translate(8.9,0)" fill="currentColor"/><ellipse rx="8.6" ry="3.3" transform="translate(278.5,145.8) rotate(-78.6) translate(8.6,0)" fill="currentColor"/><ellipse rx="8.6" ry="3.3" transform="translate(278.5,145.8) rotate(1.4) translate(8.6,0)" fill="currentColor"/><ellipse rx="8.2" ry="3.1" transform="translate(290.3,131.5) rotate(-90.5) translate(8.2,0)" fill="currentColor"/><ellipse rx="8.2" ry="3.1" transform="translate(290.3,131.5) rotate(-10.5) translate(8.2,0)" fill="currentColor"/><ellipse rx="7.9" ry="3.0" transform="translate(297.5,116.1) rotate(-104.8) translate(7.9,0)" fill="currentColor"/><ellipse rx="7.9" ry="3.0" transform="translate(297.5,116.1) rotate(-24.8) translate(7.9,0)" fill="currentColor"/><ellipse rx="7.5" ry="2.9" transform="translate(300.0,100.2) rotate(-121.2) translate(7.5,0)" fill="currentColor"/><ellipse rx="7.5" ry="2.9" transform="translate(300.0,100.2) rotate(-41.2) translate(7.5,0)" fill="currentColor"/><ellipse rx="7.2" ry="2.7" transform="translate(297.6,84.2) rotate(-138.5) translate(7.2,0)" fill="currentColor"/><ellipse rx="7.2" ry="2.7" transform="translate(297.6,84.2) rotate(-58.5) translate(7.2,0)" fill="currentColor"/><ellipse rx="6.9" ry="2.6" transform="translate(290.4,68.8) rotate(-155.0) translate(6.9,0)" fill="currentColor"/><ellipse rx="6.9" ry="2.6" transform="translate(290.4,68.8) rotate(-75.0) translate(6.9,0)" fill="currentColor"/><ellipse rx="6.5" ry="2.5" transform="translate(278.7,54.4) rotate(-169.2) translate(6.5,0)" fill="currentColor"/><ellipse rx="6.5" ry="2.5" transform="translate(278.7,54.4) rotate(-89.2) translate(6.5,0)" fill="currentColor"/></svg>
+      <div class="title-in">
+        <h1><span class="dott">Dott.</span> Domenico La Camera</h1>
+        <div class="date">10 dicembre 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Grazie di essere qui oggi.<br><strong>Aiutami a ricordare questa giornata</strong> con i tuoi scatti.</p>
+
+  <div class="steps">
+    <div class="step"><div class="num">1</div><p><b>Scrivi il tuo nome, se vuoi</b>così so chi ha scattato cosa</p></div>
+    <div class="step"><div class="num">2</div><p><b>Scegli foto o brevi video</b>anche più di uno alla volta</p></div>
+    <div class="step"><div class="num">3</div><p><b>Lascia una dedica, se vuoi</b>la leggerò con piacere</p></div>
+  </div>
+
+  <form id="f" novalidate>
+    <label for="nome">Il tuo nome (facoltativo)</label>
+    <input type="text" id="nome" placeholder="Maria Rossi" autocomplete="name">
+
+    <label for="dedica">Una dedica (facoltativa)</label>
+    <textarea id="dedica" placeholder="Congratulazioni, dottore!"></textarea>
+
+    <label class="pick" for="file">
+      <span>Tocca per scegliere foto o video</span>
+      <small>Video fino a circa 30 secondi</small>
+      <input type="file" id="file" accept="image/*,video/*" multiple>
+    </label>
+    <div class="chosen" id="chosen"></div>
+    <div class="err" id="err"></div>
+
+    <button type="submit" id="btn">Carica</button>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="ok" id="ok"></div>
+  </form>
+
+  <svg class="sprig sp" viewBox="0 0 140 34" aria-hidden="true"><path d="M70.0,24.0 L61.0,23.1 L52.2,20.5 L43.8,16.1 L35.9,10.2 L28.8,2.8 L22.5,-6.0" fill="none" stroke="currentColor" stroke-width="1"/><ellipse rx="5.7" ry="2.2" transform="translate(61.0,23.1) rotate(-214.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.7" ry="2.2" transform="translate(61.0,23.1) rotate(-134.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(52.2,20.5) rotate(-203.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(52.2,20.5) rotate(-123.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(43.8,16.1) rotate(-192.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(43.8,16.1) rotate(-112.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(35.9,10.2) rotate(-182.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(35.9,10.2) rotate(-102.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(28.8,2.8) rotate(-173.9) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(28.8,2.8) rotate(-93.9) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(22.5,-6.0) rotate(-165.6) translate(4.2,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(22.5,-6.0) rotate(-85.6) translate(4.2,0)" fill="currentColor"/><path d="M70.0,24.0 L79.0,23.1 L87.8,20.5 L96.2,16.1 L104.1,10.2 L111.2,2.8 L117.5,-6.0" fill="none" stroke="currentColor" stroke-width="1"/><ellipse rx="5.7" ry="2.2" transform="translate(79.0,23.1) rotate(-45.6) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.7" ry="2.2" transform="translate(79.0,23.1) rotate(34.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(87.8,20.5) rotate(-56.7) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(87.8,20.5) rotate(23.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(96.2,16.1) rotate(-67.3) translate(5.1,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(96.2,16.1) rotate(12.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(104.1,10.2) rotate(-77.1) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(104.1,10.2) rotate(2.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(111.2,2.8) rotate(-86.1) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(111.2,2.8) rotate(-6.1) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(117.5,-6.0) rotate(-94.4) translate(4.2,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(117.5,-6.0) rotate(-14.4) translate(4.2,0)" fill="currentColor"/><circle cx="70" cy="24" r="2.2" fill="currentColor"/></svg>
+  <h2 style="margin-top:14px">Le foto di oggi</h2>
+  <p class="sub" id="count">Gli scatti di tutti, in tempo reale</p>
+  <div class="grid" id="grid">
+
+  </div>
+
+  <div class="notes" id="notes"></div>
+</main>
+
+<footer>
+  <svg class="sprig" viewBox="0 0 140 34" aria-hidden="true"><path d="M70.0,24.0 L61.0,23.1 L52.2,20.5 L43.8,16.1 L35.9,10.2 L28.8,2.8 L22.5,-6.0" fill="none" stroke="currentColor" stroke-width="1"/><ellipse rx="5.7" ry="2.2" transform="translate(61.0,23.1) rotate(-214.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.7" ry="2.2" transform="translate(61.0,23.1) rotate(-134.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(52.2,20.5) rotate(-203.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(52.2,20.5) rotate(-123.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(43.8,16.1) rotate(-192.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(43.8,16.1) rotate(-112.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(35.9,10.2) rotate(-182.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(35.9,10.2) rotate(-102.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(28.8,2.8) rotate(-173.9) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(28.8,2.8) rotate(-93.9) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(22.5,-6.0) rotate(-165.6) translate(4.2,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(22.5,-6.0) rotate(-85.6) translate(4.2,0)" fill="currentColor"/><path d="M70.0,24.0 L79.0,23.1 L87.8,20.5 L96.2,16.1 L104.1,10.2 L111.2,2.8 L117.5,-6.0" fill="none" stroke="currentColor" stroke-width="1"/><ellipse rx="5.7" ry="2.2" transform="translate(79.0,23.1) rotate(-45.6) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.7" ry="2.2" transform="translate(79.0,23.1) rotate(34.4) translate(5.7,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(87.8,20.5) rotate(-56.7) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.4" ry="2.1" transform="translate(87.8,20.5) rotate(23.3) translate(5.4,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(96.2,16.1) rotate(-67.3) translate(5.1,0)" fill="currentColor"/><ellipse rx="5.1" ry="2.0" transform="translate(96.2,16.1) rotate(12.7) translate(5.1,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(104.1,10.2) rotate(-77.1) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.8" ry="1.8" transform="translate(104.1,10.2) rotate(2.9) translate(4.8,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(111.2,2.8) rotate(-86.1) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.5" ry="1.7" transform="translate(111.2,2.8) rotate(-6.1) translate(4.5,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(117.5,-6.0) rotate(-94.4) translate(4.2,0)" fill="currentColor"/><ellipse rx="4.2" ry="1.6" transform="translate(117.5,-6.0) rotate(-14.4) translate(4.2,0)" fill="currentColor"/><circle cx="70" cy="24" r="2.2" fill="currentColor"/></svg>
+  <em style="margin-top:14px">Grazie di cuore</em>
+  Domenico
+  <div><button type="button" class="adm-link" id="admLink">Area riservata</button></div>
+  <div class="adm" id="adm">
+    <input type="text" id="admCode" placeholder="Codice" inputmode="numeric">
+    <button type="button" id="admGo">Entra</button>
+    <div class="msg" id="admMsg"></div>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-label="Foto ingrandita">
+  <button type="button" class="close" id="viewerClose">Chiudi</button>
+  <div id="viewerBody"></div>
+  <div class="vwho" id="viewerWho"></div>
+</div>
+
+<script>
+  /* ===== Unica impostazione: incolla tra le virgolette il link dell'applicazione web Google ===== */
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwQ68O0QuO7gcMCDWlZmmUuPsTiPpiu3drWqd0pW1NkpycmkJnF8HFH-fHhM_oULpc_jA/exec';
+  /* ============================================================================================ */
+
+  const DEMO = !API_URL;
+  const MAX_MB = 200;
+  const $ = id => document.getElementById(id);
+  const file = $('file'), nome = $('nome');
+  let adminCode = null;
+  let demoData = { items: [], notes: [] };
+  if (!DEMO) $('draft').remove();
+
+  file.addEventListener('change', () => {
+    const n = file.files.length;
+    $('chosen').textContent = n ? (n === 1 ? '1 file selezionato' : n + ' file selezionati') : '';
+    $('err').textContent = '';
+  });
+
+  const thumb = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + w;
+
+  async function api(body) {
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Errore');
+    return j;
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function hideButton(kind, it) {
+    const b = el('button', 'hide-btn', it.hidden ? 'Mostra' : 'Nascondi');
+    b.type = 'button';
+    b.addEventListener('click', async ev => {
+      ev.stopPropagation();
+      b.disabled = true;
+      try {
+        if (DEMO) it.hidden = !it.hidden;
+        else await api({ action: 'hide', code: adminCode, kind, id: it.id, hidden: !it.hidden });
+        await load();
+      } catch (e) { b.disabled = false; b.textContent = 'Riprova'; }
+    });
+    return b;
+  }
+
+  function polaroid(cls, seed) {
+    let h = 0;
+    for (const c of String(seed)) h = (h * 31 + c.charCodeAt(0)) | 0;
+    const box = el('div', cls);
+    box.style.setProperty('--rot', ((Math.abs(h) % 7) - 3) * 0.9 + 'deg');
+    box.append(el('div', 'pic'), el('div', 'pcap'));
+    return box;
+  }
+
+  function render(data) {
+    const grid = $('grid');
+    grid.textContent = '';
+    const items = data.items;
+    const visible = items.filter(i => !i.hidden).length;
+    if (!items.length) {
+      for (let i = 0; i < 4; i++) grid.appendChild(polaroid('item ph', i));
+      $('count').textContent = 'Sii il primo a condividere uno scatto';
+    } else {
+      $('count').textContent = visible === 1 ? '1 scatto finora' : visible + ' scatti finora';
+    }
+    items.forEach(it => {
+      if (it.hidden && !adminCode) return;
+      const box = polaroid('item' + (it.hidden ? ' hidden-photo' : ''), it.id);
+      const pic = box.firstChild;
+      const img = new Image();
+      img.loading = 'lazy';
+      img.alt = it.who ? 'Scatto di ' + it.who : 'Scatto della giornata';
+      img.src = it.local || thumb(it.id, 400);
+      img.onerror = () => { img.remove(); box.classList.add('noimg'); pic.appendChild(el('span', 'wait', it.type === 'video' ? 'Video in elaborazione' : 'Anteprima in arrivo')); };
+      pic.appendChild(img);
+      if (it.type === 'video') pic.appendChild(el('span', 'play', 'Video'));
+      box.lastChild.textContent = it.who || '10 · 12 · 2026';
+      if (adminCode) box.appendChild(hideButton('foto', it));
+      box.addEventListener('click', () => openViewer(it));
+      grid.appendChild(box);
+    });
+
+    const notes = $('notes');
+    notes.textContent = '';
+    data.notes.forEach(n => {
+      if (n.hidden && !adminCode) return;
+      const d = el('div', 'note' + (n.hidden ? ' hidden-photo' : ''));
+      d.append(el('q', null, n.text), el('span', null, n.who || 'Un invitato'));
+      if (adminCode) d.appendChild(hideButton('nota', n));
+      notes.appendChild(d);
+    });
+  }
+
+  let loading = false;
+  async function load() {
+    if (DEMO) return render(demoData);
+    if (loading) return;
+    loading = true;
+    try { render(await api({ action: 'list', code: adminCode || '' })); }
+    catch (e) { }
+    finally { loading = false; }
+  }
+
+  function openViewer(it) {
+    const v = $('viewer'), body = $('viewerBody');
+    body.textContent = '';
+    if (it.type === 'video') {
+      if (it.local) { const vid = el('video'); vid.src = it.local; vid.controls = true; vid.playsInline = true; vid.autoplay = true; body.appendChild(vid); }
+      else { const f = el('iframe'); f.src = 'https://drive.google.com/file/d/' + encodeURIComponent(it.id) + '/preview'; f.allow = 'autoplay'; body.appendChild(f); }
+    } else {
+      const img = new Image(); img.src = it.local || thumb(it.id, 2000); img.alt = ''; body.appendChild(img);
+    }
+    $('viewerWho').textContent = it.who || '';
+    v.classList.add('open');
+  }
+  $('viewerClose').addEventListener('click', () => { $('viewer').classList.remove('open'); $('viewerBody').textContent = ''; });
+
+  function putFile(url, f, onProgress) {
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open('PUT', url);
+      x.setRequestHeader('Content-Type', f.type || 'application/octet-stream');
+      x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded); };
+      x.onload = () => {
+        if (x.status >= 200 && x.status < 300) {
+          try { resolve(JSON.parse(x.responseText).id); } catch (e) { reject(e); }
+        } else reject(new Error('HTTP ' + x.status));
+      };
+      x.onerror = () => reject(new Error('Connessione'));
+      x.send(f);
+    });
+  }
+
+  async function uploadOne(f, who, onProgress) {
+    if (DEMO) {
+      for (let p = 0; p <= f.size; p += Math.max(f.size / 8, 1)) { onProgress(p); await new Promise(r => setTimeout(r, 90)); }
+      demoData.items.unshift({ id: 'demo' + Math.random(), local: URL.createObjectURL(f), type: f.type.startsWith('video') ? 'video' : 'foto', who, hidden: false });
+      return;
+    }
+    const s = await api({ action: 'start', filename: f.name, mimeType: f.type, size: f.size, who, origin: location.origin });
+    const fileId = await putFile(s.uploadUrl, f, onProgress);
+    await api({ action: 'done', fileId, who });
+  }
+
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    const who = nome.value.trim();
+    const ded = $('dedica').value.trim();
+    const files = [...file.files];
+    if (!files.length && !ded) { $('err').textContent = 'Scegli almeno una foto o un video, oppure scrivi una dedica.'; return; }
+    if (files.some(f => !/^(image|video)\//.test(f.type))) { $('err').textContent = 'Si possono caricare solo foto e video.'; return; }
+    if (files.some(f => f.size > MAX_MB * 1024 * 1024)) { $('err').textContent = 'Un video è troppo lungo. Prova con uno più breve.'; return; }
+
+    const btn = $('btn'), bar = $('bar'), fill = bar.firstElementChild;
+    btn.disabled = true; btn.textContent = 'Caricamento…';
+    $('ok').textContent = ''; $('err').textContent = '';
+    bar.style.display = files.length ? 'block' : 'none'; fill.style.width = '0';
+
+    const total = files.reduce((s, f) => s + f.size, 0) || 1;
+    let doneBytes = 0, failed = 0;
+    for (const f of files) {
+      try {
+        await uploadOne(f, who, loaded => { fill.style.width = Math.min(100, Math.round((doneBytes + loaded) / total * 100)) + '%'; });
+      } catch (err) { failed++; }
+      doneBytes += f.size;
+      fill.style.width = Math.round(doneBytes / total * 100) + '%';
+    }
+
+    let noteFailed = false;
+    if (ded) {
+      try {
+        if (DEMO) demoData.notes.unshift({ id: 'n' + Math.random(), who: who || 'Un invitato', text: ded, hidden: false });
+        else await api({ action: 'note', who, text: ded });
+      } catch (err) { noteFailed = true; }
+    }
+
+    btn.disabled = false; btn.textContent = 'Carica';
+    setTimeout(() => bar.style.display = 'none', 600);
+    if (failed || noteFailed) {
+      $('err').textContent = failed
+        ? (failed === 1 ? '1 file non è stato caricato.' : failed + ' file non sono stati caricati.') + ' Controlla la connessione e riprova.'
+        : 'La dedica non è stata salvata. Riprova.';
+    } else {
+      $('ok').textContent = 'Fatto, grazie! Li trovi qui sotto.';
+      file.value = ''; $('dedica').value = ''; $('chosen').textContent = '';
+    }
+    load();
+  });
+
+  $('admLink').addEventListener('click', () => { $('adm').style.display = 'block'; $('admCode').focus(); });
+  $('admCode').addEventListener('input', () => { $('admMsg').textContent = ''; });
+  $('admGo').addEventListener('click', async () => {
+    const c = $('admCode').value.trim();
+    const msg = $('admMsg');
+    if (!c) { msg.style.color = '#f0a3a3'; msg.textContent = 'Inserisci il codice.'; return; }
+    let ok = false;
+    if (DEMO) ok = c === '1012';
+    else { try { ok = (await api({ action: 'checkAdmin', code: c })).ok; } catch (e) { ok = false; } }
+    if (!ok) { msg.style.color = '#f0a3a3'; msg.textContent = 'Codice errato.'; return; }
+    adminCode = c;
+    msg.style.color = '#b8dcc0';
+    msg.textContent = 'Modalità gestione attiva: tocca "Nascondi" su una foto o una dedica.';
+    load();
+  });
+
+  load();
+  if (!DEMO) {
+    setInterval(() => { if (!document.hidden) load(); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+  }
+</script>
+</body>
+</html>
